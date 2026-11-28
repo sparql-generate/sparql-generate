@@ -2,7 +2,9 @@
 
 This page summarises the changes of the engine since version 2.0. The full history is in the [commits](https://github.com/sparql-generate/sparql-generate/commits/master) and the [releases](https://github.com/sparql-generate/sparql-generate/releases).
 
-## Unreleased
+## 2.6.4
+
+Released on 2026-11-28. Command line: `GRAPH ?g` on the default graph.
 
 **Command line**
 
