@@ -478,6 +478,29 @@ public class CliTest {
 	}
 
 	/**
+	 * A {@code GRAPH ?g} block whose graph is the default graph (as the
+	 * translation of an RML graph map that gives no graph writes it) is no
+	 * named graph: a format that holds triples only accepts its triples, with
+	 * and without --stream. The same block on a named graph fails during the
+	 * execution.
+	 */
+	@Test
+	public void graphVariableOnDefaultGraphInTriplesOnlyFormat() throws Exception {
+		String query = "GENERATE { GRAPH ?g { <http://ex/s> <http://ex/p> 1 } } WHERE { BIND(<urn:x-arq:DefaultGraphNode> AS ?g) }";
+		for (String[] args : new String[][] { { "-fo", "NT" }, { "-fo", "NT", "-s" }, { "-fo", "TTL" } }) {
+			Result result = run(query, args);
+			assertEquals(Arrays.toString(args) + result.err, 0, result.exitCode);
+			assertDataset("<http://ex/s> <http://ex/p> 1 .", result.out, Lang.TRIG);
+		}
+		String named = "GENERATE { GRAPH ?g { <http://ex/s> <http://ex/p> 1 } } WHERE { BIND(<http://ex/g> AS ?g) }";
+		for (String[] args : new String[][] { { "-fo", "NT" }, { "-fo", "NT", "-s" } }) {
+			Result result = run(named, args);
+			assertEquals(Arrays.toString(args) + result.err, 1, result.exitCode);
+			assertTrue(result.err, result.err.contains("cannot hold"));
+		}
+	}
+
+	/**
 	 * Without GRAPH block, the default output stays Turtle, without any
 	 * graph.
 	 */

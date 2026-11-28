@@ -2,6 +2,12 @@
 
 This page summarises the changes of the engine since version 2.0. The full history is in the [commits](https://github.com/sparql-generate/sparql-generate/commits/master) and the [releases](https://github.com/sparql-generate/sparql-generate/releases).
 
+## Unreleased
+
+**Command line**
+
+- A `GRAPH ?g` block whose graph is the default graph (`urn:x-arq:DefaultGraphNode`, as rml2sparql-generate translates the graph maps of RML that give no graph, gather maps among them) is no longer refused before the execution with a format that holds triples only (`-fo NT`, `-fo TTL`, `--stream`): only a `GRAPH` block on a constant named graph is refused before the execution; the quads of a `GRAPH ?g` block on a named graph still fail during it, as those of a called named query.
+
 ## 2.6.3
 
 Released on 2026-11-28. Memory: the documents read under an iteration.

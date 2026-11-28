@@ -18,11 +18,13 @@ package fr.mines_stetienne.ci.sparql_generate.query;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.apache.jena.graph.Node;
 import org.apache.jena.query.Query;
 import org.apache.jena.query.QueryFactory;
 import org.apache.jena.query.QueryVisitor;
 import org.apache.jena.sparql.core.DatasetDescription;
 import org.apache.jena.sparql.core.Prologue;
+import org.apache.jena.sparql.core.Quad;
 import org.apache.jena.sparql.core.Var;
 import org.apache.jena.sparql.core.VarExprList;
 import org.apache.jena.sparql.expr.Expr;
@@ -398,9 +400,12 @@ public class SPARQLExtQuery extends Query {
 
 	/**
 	 * Gets if the {@code GENERATE} clause of the query, or that of one of the
-	 * sub-queries written in it, has a {@code GRAPH} block: the query then
-	 * generates quads in named graphs. The named queries that it calls are not
-	 * inspected.
+	 * sub-queries written in it, has a {@code GRAPH} block whose graph is a
+	 * constant other than the default graph: the query then generates quads in
+	 * named graphs. A {@code GRAPH ?g} block may name the default graph (as
+	 * {@code urn:x-arq:DefaultGraphNode}, for a graph map of RML that gives no
+	 * graph), so its quads are only known during the execution. The named
+	 * queries that it calls are not inspected.
 	 *
 	 * @return -
 	 */
@@ -414,7 +419,10 @@ public class SPARQLExtQuery extends Query {
 		}
 		for (Element el : elements) {
 			if (el instanceof ElementGenerateGraph) {
-				return true;
+				final Node g = ((ElementGenerateGraph) el).getGraphNode();
+				if (g.isConcrete() && !Quad.isDefaultGraph(g)) {
+					return true;
+				}
 			}
 			if (el instanceof ElementSubExtQuery && ((ElementSubExtQuery) el).getQuery().hasQuadPatterns()) {
 				return true;
