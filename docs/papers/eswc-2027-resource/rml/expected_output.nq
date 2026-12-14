@@ -1,0 +1,12 @@
+<http://example.org/stop/S1> <http://example.org/ns#name> "Chateaucreux" .
+<http://example.org/stop/S1> <http://example.org/ns#zone> <http://example.org/zone/Centre> .
+<http://example.org/stop/S1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/ns#Stop> .
+<http://example.org/stop/S2> <http://example.org/ns#name> "Hotel de Ville" .
+<http://example.org/stop/S2> <http://example.org/ns#zone> <http://example.org/zone/Centre> .
+<http://example.org/stop/S2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/ns#Stop> .
+<http://example.org/stop/S3> <http://example.org/ns#name> "Bellevue" .
+<http://example.org/stop/S3> <http://example.org/ns#zone> <http://example.org/zone/South> .
+<http://example.org/stop/S3> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/ns#Stop> .
+<http://example.org/stop/S4> <http://example.org/ns#name> "Solaure" .
+<http://example.org/stop/S4> <http://example.org/ns#zone> <http://example.org/zone/South> .
+<http://example.org/stop/S4> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/ns#Stop> .

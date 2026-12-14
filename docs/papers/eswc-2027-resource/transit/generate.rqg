@@ -1,0 +1,28 @@
+BASE <http://example.org/>
+PREFIX iter: <http://w3id.org/sparql-generate/iter/>
+PREFIX ex: <http://example.org/ns#>
+
+GENERATE {
+  ?lineIri a ex:Line ; ex:name ?name .
+  GENERATE {
+    GRAPH <graph/{?id}> {
+      GENERATE <query/stop>(?sid, ?lineIri) .
+    }
+  } ITERATOR iter:JSONPath(?line, "$.stops[*]")
+        AS ?sid .
+  GENERATE {
+    ?lineIri ex:connectsTo ?other .
+  } WHERE { ?lineIri ex:serves ?stop .
+            ?other ex:serves ?stop .
+            FILTER(?other != ?lineIri) } .
+}
+FROM GENERATE {
+  <line/{?l}> ex:serves <stop/{?s}> .
+} SOURCE <lines.json> AS ?d
+  ITERATOR iter:JSONPath(?d, "$.lines[*]", "$.id")
+      AS ?x ?l
+  ITERATOR iter:JSONPath(?x, "$.stops[*]") AS ?s .
+SOURCE <lines.json> AS ?doc
+ITERATOR iter:JSONPath(?doc, "$.lines[*]", "$.id",
+    "$.name") AS ?line ?id ?name
+BIND(IRI(CONCAT(STR(<line/>), ?id)) AS ?lineIri)

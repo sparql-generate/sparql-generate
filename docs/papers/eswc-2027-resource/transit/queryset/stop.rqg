@@ -1,0 +1,10 @@
+BASE <http://example.org/>
+PREFIX ex: <http://example.org/ns#>
+
+GENERATE <query/stop> (?sid, ?line) {
+  <stop/{?sid}> ex:name ?name ;
+    ex:zone <zone/{?zone}> ;
+    ex:lat ?lat ; ex:servedBy ?line .
+}
+ITERATOR <query/stop-info>(?sid)
+    AS ?name ?zone ?lat

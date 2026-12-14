@@ -1,0 +1,26 @@
+<http://example.org/line/T1> <http://example.org/ns#connectsTo> <http://example.org/line/T2> .
+<http://example.org/line/T1> <http://example.org/ns#name> "Tram 1" .
+<http://example.org/line/T1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/ns#Line> .
+<http://example.org/line/T2> <http://example.org/ns#connectsTo> <http://example.org/line/T1> .
+<http://example.org/line/T2> <http://example.org/ns#name> "Tram 2" .
+<http://example.org/line/T2> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/ns#Line> .
+<http://example.org/stop/S1> <http://example.org/ns#lat> "45.4432"^^<http://www.w3.org/2001/XMLSchema#decimal> <http://example.org/graph/T1> .
+<http://example.org/stop/S1> <http://example.org/ns#name> "Chateaucreux" <http://example.org/graph/T1> .
+<http://example.org/stop/S1> <http://example.org/ns#servedBy> <http://example.org/line/T1> <http://example.org/graph/T1> .
+<http://example.org/stop/S1> <http://example.org/ns#zone> <http://example.org/zone/A> <http://example.org/graph/T1> .
+<http://example.org/stop/S2> <http://example.org/ns#lat> "45.4397"^^<http://www.w3.org/2001/XMLSchema#decimal> <http://example.org/graph/T1> .
+<http://example.org/stop/S2> <http://example.org/ns#lat> "45.4397"^^<http://www.w3.org/2001/XMLSchema#decimal> <http://example.org/graph/T2> .
+<http://example.org/stop/S2> <http://example.org/ns#name> "Hotel de Ville" <http://example.org/graph/T1> .
+<http://example.org/stop/S2> <http://example.org/ns#name> "Hotel de Ville" <http://example.org/graph/T2> .
+<http://example.org/stop/S2> <http://example.org/ns#servedBy> <http://example.org/line/T1> <http://example.org/graph/T1> .
+<http://example.org/stop/S2> <http://example.org/ns#servedBy> <http://example.org/line/T2> <http://example.org/graph/T2> .
+<http://example.org/stop/S2> <http://example.org/ns#zone> <http://example.org/zone/A> <http://example.org/graph/T1> .
+<http://example.org/stop/S2> <http://example.org/ns#zone> <http://example.org/zone/A> <http://example.org/graph/T2> .
+<http://example.org/stop/S3> <http://example.org/ns#lat> "45.4181"^^<http://www.w3.org/2001/XMLSchema#decimal> <http://example.org/graph/T1> .
+<http://example.org/stop/S3> <http://example.org/ns#name> "Bellevue" <http://example.org/graph/T1> .
+<http://example.org/stop/S3> <http://example.org/ns#servedBy> <http://example.org/line/T1> <http://example.org/graph/T1> .
+<http://example.org/stop/S3> <http://example.org/ns#zone> <http://example.org/zone/B> <http://example.org/graph/T1> .
+<http://example.org/stop/S4> <http://example.org/ns#lat> "45.4262"^^<http://www.w3.org/2001/XMLSchema#decimal> <http://example.org/graph/T2> .
+<http://example.org/stop/S4> <http://example.org/ns#name> "Solaure" <http://example.org/graph/T2> .
+<http://example.org/stop/S4> <http://example.org/ns#servedBy> <http://example.org/line/T2> <http://example.org/graph/T2> .
+<http://example.org/stop/S4> <http://example.org/ns#zone> <http://example.org/zone/B> <http://example.org/graph/T2> .

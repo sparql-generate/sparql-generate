@@ -10,6 +10,7 @@ docs_dir: docs
 exclude_docs: |
   _ext/
   examples/
+  papers/
   hooks/
   scripts/
   requirements.txt

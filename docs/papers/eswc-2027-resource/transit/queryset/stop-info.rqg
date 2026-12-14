@@ -1,0 +1,11 @@
+BASE <http://example.org/>
+PREFIX iter: <http://w3id.org/sparql-generate/iter/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT <query/stop-info> (?sid)
+    ?name ?zone ?lat
+ITERATOR iter:CSV(<stops.csv>, "id",
+    "name", "zone", "lat")
+    AS ?id ?name ?zone ?latStr
+BIND(xsd:decimal(?latStr) AS ?lat)
+WHERE { FILTER(?id = ?sid) }
