@@ -24,7 +24,12 @@ sg() { "$JAVA" -jar "$JAR" -l ERROR "$@"; }
 
 cd "$HERE/transit"
 sg -d . -q generate.rqg -fo NQUADS | LC_ALL=C sort > "$TMP/generate.nq"
-check "transit/generate.rqg (GENERATE, nested, GRAPH, named GENERATE and SELECT, FROM GENERATE)" $? "$TMP/generate.nq" expected_generate.nq
+st=$?
+# expected_generate.ttl, laid out by hand for the figure, read back by the engine as N-Triples.
+mkdir -p "$TMP/ttl/dataset" && cp expected_generate.ttl "$TMP/ttl/dataset/default.ttl"
+echo 'GENERATE { ?s ?p ?o } WHERE { ?s ?p ?o }' > "$TMP/ttl/all.rqg"
+(cd "$TMP/ttl" && sg -d . -q all.rqg -fo NQUADS) | LC_ALL=C sort > "$TMP/expected_generate.nq"
+check "transit/generate.rqg (GENERATE, iterators, a call of a named SELECT)" $st "$TMP/generate.nq" "$TMP/expected_generate.nq"
 sg -d . -q template.rqg > "$TMP/template.md"
 check "transit/template.rqg (TEMPLATE, named TEMPLATE, FUNCTION, named SELECT)" $? "$TMP/template.md" expected_template.md
 

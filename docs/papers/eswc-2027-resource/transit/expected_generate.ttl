@@ -1,0 +1,15 @@
+@base <http://example.org/> .
+@prefix ex: <http://example.org/ns#> .
+
+<stop/S1> ex:name "Chateaucreux" ;
+  ex:zone <zone/A> ; ex:lat 45.4432 ;
+  ex:servedBy <line/T1> .
+<stop/S2> ex:name "Hotel de Ville" ;
+  ex:zone <zone/A> ; ex:lat 45.4397 ;
+  ex:servedBy <line/T1>, <line/T2> .
+<stop/S3> ex:name "Bellevue" ;
+  ex:zone <zone/B> ; ex:lat 45.4181 ;
+  ex:servedBy <line/T1> .
+<stop/S4> ex:name "Solaure" ;
+  ex:zone <zone/B> ; ex:lat 45.4262 ;
+  ex:servedBy <line/T2> .

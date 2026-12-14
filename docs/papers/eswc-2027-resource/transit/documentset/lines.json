@@ -1,4 +1,5 @@
 { "lines": [
-  { "id": "T1", "name": "Tram 1", "stops": ["S1", "S2", "S3"] },
-  { "id": "T2", "name": "Tram 2", "stops": ["S2", "S4"] }
-] }
+  { "id": "T1", "name": "Tram 1",
+    "stops": ["S1", "S2", "S3"] },
+  { "id": "T2", "name": "Tram 2",
+    "stops": ["S2", "S4"] } ] }

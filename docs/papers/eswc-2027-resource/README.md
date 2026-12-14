@@ -16,11 +16,12 @@ The JAR is an asset of the [release 2.6.4](https://github.com/sparql-generate/sp
 
 | Folder | Query | Constructs | Output |
 |---|---|---|---|
-| `transit/` | `generate.rqg` (Fig. 1, left) | `GENERATE` with nested queries, a `GRAPH` block per line, a call of the named `GENERATE` query `queryset/stop.rqg` with arguments, a graph built by `FROM GENERATE` and joined by a nested query | `expected_generate.nq` (sorted N-Quads) |
+| `transit/` | `generate.rqg` (Fig. 1, top left) | `GENERATE` with chained iterators over `documentset/lines.json`, and a call of the named `SELECT` query `queryset/stop-info.rqg` (Fig. 1, top right) as an iterator | `expected_generate.ttl` (Fig. 1, bottom right; laid out by hand, compared triple by triple) |
 | | `template.rqg` (Fig. 2, left) | `TEMPLATE` calling the named `TEMPLATE` query `queryset/stops.rqg`, which calls the `FUNCTION` query `queryset/label.rqg` | `expected_template.md` |
 | | `queryset/stop-info.rqg` | a named `SELECT` query, called as an iterator by both queries | |
 | `rml/` | `mapping.ttl` | an RML-Core mapping with a join, translated into `generated.rqg` | `expected_output.nq` |
 
 In `transit/`, `sparql-generate-conf.json` maps the IRIs of the documents and of the named
-queries to files. The documentation has the same queries, run by the test suite of the engine:
+queries to files. The documentation has the same `TEMPLATE` query, and a larger `GENERATE` example with nested
+queries, `GRAPH` blocks and `FROM GENERATE`, run by the test suite of the engine:
 `docs/examples/calls-generate` and `docs/examples/calls-template` (page *Calls between queries*).
