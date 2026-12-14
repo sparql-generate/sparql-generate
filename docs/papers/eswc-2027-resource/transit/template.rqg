@@ -4,7 +4,7 @@ PREFIX iter: <http://w3id.org/sparql-generate/iter/>
 TEMPLATE {
   before = "# Lines\n\n" ;
   "## " ?name "\n"
-  TEMPLATE <query/stops>(?line) .
+  TEMPLATE <stops>(?line) .
   ; separator = "\n\n"
   ; after = "\n"
 }

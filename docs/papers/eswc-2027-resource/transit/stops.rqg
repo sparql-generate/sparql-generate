@@ -1,11 +1,11 @@
 BASE <http://example.org/>
 PREFIX iter: <http://w3id.org/sparql-generate/iter/>
 
-TEMPLATE <query/stops> (?line) {
-  "- " <fn/label>(?name, ?zone)
+TEMPLATE <stops> (?line) {
+  "- " <label>(?name, ?zone)
   ; separator = "\n"
 }
 ITERATOR iter:JSONPath(?line, "$.stops[*]")
     AS ?sid
-ITERATOR <query/stop-info>(?sid)
+ITERATOR <stop-info>(?sid)
     AS ?name ?zone ?lat

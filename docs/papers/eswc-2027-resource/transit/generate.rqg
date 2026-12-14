@@ -12,5 +12,5 @@ ITERATOR iter:JSONPath(?doc, "$.lines[*]",
     "$.id") AS ?line ?lid
 ITERATOR iter:JSONPath(?line, "$.stops[*]")
     AS ?sid
-ITERATOR <query/stop-info>(?sid)
+ITERATOR <stop-info>(?sid)
     AS ?name ?zone ?lat

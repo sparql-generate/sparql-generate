@@ -16,9 +16,9 @@ The JAR is an asset of the [release 2.6.4](https://github.com/sparql-generate/sp
 
 | Folder | Query | Constructs | Output |
 |---|---|---|---|
-| `transit/` | `generate.rqg` (Fig. 1, middle left) | `GENERATE` with chained iterators over `documentset/lines.json`, and a call of the named `SELECT` query `queryset/stop-info.rqg` (Fig. 1, bottom right) as an iterator | `expected_generate.ttl` (Fig. 1, middle right; laid out by hand, compared triple by triple) |
-| | `template.rqg` (Fig. 1, bottom left) | `TEMPLATE` calling the named `TEMPLATE` query `queryset/stops.rqg`, which calls the `FUNCTION` query `queryset/label.rqg` | `expected_template.md` (Fig. 1, bottom left) |
-| | `queryset/stop-info.rqg` | a named `SELECT` query, called as an iterator by both queries | |
+| `transit/` | `generate.rqg` (Fig. 2, middle left) | `GENERATE` with chained iterators over `lines.json`, and a call of the named `SELECT` query `stop-info.rqg` (Fig. 2, bottom right) as an iterator | `output.ttl` (Fig. 2, middle right; laid out by hand, compared triple by triple) |
+| | `template.rqg` (Fig. 2, bottom left) | `TEMPLATE` calling the named `TEMPLATE` query `stops.rqg`, which calls the `FUNCTION` query `label.rqg` | `output.md` (Fig. 2, bottom left) |
+| | `stop-info.rqg` | a named `SELECT` query, called as an iterator by both queries | |
 | `rml/` | `mapping.ttl` | an RML-Core mapping with a join, translated into `generated.rqg` | `expected_output.nq` |
 
 In `transit/`, `sparql-generate-conf.json` maps the IRIs of the documents and of the named

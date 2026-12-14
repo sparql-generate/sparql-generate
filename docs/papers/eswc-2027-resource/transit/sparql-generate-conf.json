@@ -1,11 +1,11 @@
 {
   "documentset": [
-    { "uri": "http://example.org/lines.json", "mediatype": "application/json", "path": "documentset/lines.json" },
-    { "uri": "http://example.org/stops.csv", "mediatype": "text/csv", "path": "documentset/stops.csv" }
+    { "uri": "http://example.org/lines.json", "mediatype": "application/json", "path": "lines.json" },
+    { "uri": "http://example.org/stops.csv", "mediatype": "text/csv", "path": "stops.csv" }
   ],
   "namedqueries": [
-    { "uri": "http://example.org/query/stop-info", "mediatype": "application/vnd.sparql-generate", "path": "queryset/stop-info.rqg" },
-    { "uri": "http://example.org/query/stops", "mediatype": "application/vnd.sparql-generate", "path": "queryset/stops.rqg" },
-    { "uri": "http://example.org/fn/label", "mediatype": "application/vnd.sparql-generate", "path": "queryset/label.rqg" }
+    { "uri": "http://example.org/stop-info", "mediatype": "application/vnd.sparql-generate", "path": "stop-info.rqg" },
+    { "uri": "http://example.org/stops", "mediatype": "application/vnd.sparql-generate", "path": "stops.rqg" },
+    { "uri": "http://example.org/label", "mediatype": "application/vnd.sparql-generate", "path": "label.rqg" }
   ]
 }
