@@ -1,0 +1,43 @@
+# Dependabot: one pull request a month per ecosystem for the minor and patch updates
+# (grouped), and one per major update. Continuous integration tests each pull request;
+# a maintainer merges it, or asks @claude to fix what it breaks.
+version: 2
+updates:
+  # every Maven module: each declares its own dependency versions
+  - package-ecosystem: maven
+    directories:
+      - "/sparql-generate-all"
+      - "/sparql-generate-binary"
+      - "/sparql-generate-csv"
+      - "/sparql-generate-example"
+      - "/sparql-generate-geojson"
+      - "/sparql-generate-jena"
+      - "/sparql-generate-json"
+      - "/sparql-generate-markdown"
+      - "/sparql-generate-mqtt"
+      - "/sparql-generate-parent"
+      - "/sparql-generate-server"
+      - "/sparql-generate-sql"
+      - "/sparql-generate-webapis"
+      - "/sparql-generate-ws"
+      - "/sparql-generate-xml"
+    schedule:
+      interval: monthly
+    groups:
+      maven-minor-and-patch:
+        update-types: [minor, patch]
+  # the playground
+  - package-ecosystem: npm
+    directory: "/sparql-generate-website"
+    schedule:
+      interval: monthly
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    groups:
+      github-actions-minor-and-patch:
+        update-types: [minor, patch]
