@@ -4,12 +4,12 @@ The queries of the figures of the paper "SPARQL-Generate 2: Language, Engines an
 Knowledge Graph and Text Generation" (ESWC 2027 Resources Track), with their inputs and their
 recorded outputs. `run.sh` runs them with the command-line JAR of SPARQL-Generate 2.6.4 and
 compares each output with the recorded one; for `rml/`, it first translates the mapping with
-rml-to-sparql-generate 0.5.4.
+rml-to-sparql-generate 0.5.5.
 
 ```sh
 ./run.sh path/to/sparql-generate-2.6.4.jar
 # JAVA=...    a Java other than `java` (17 or later)
-# RML2SG=...  a checkout of rml-to-sparql-generate at v0.5.4 (by default, cloned from GitHub)
+# RML2SG=...  a checkout of rml-to-sparql-generate at v0.5.5 (by default, cloned from GitHub)
 ```
 
 The JAR is an asset of the [release 2.6.4](https://github.com/sparql-generate/sparql-generate/releases/tag/v2.6.4).

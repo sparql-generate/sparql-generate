@@ -3,7 +3,7 @@
 # SPARQL-Generate 2.6.4 and compares each output with the recorded one.
 #   ./run.sh path/to/sparql-generate-2.6.4.jar
 # The JAR: https://github.com/sparql-generate/sparql-generate/releases/tag/v2.6.4
-# The translator (for rml/): a checkout of rml-to-sparql-generate at v0.5.4 in
+# The translator (for rml/): a checkout of rml-to-sparql-generate at v0.5.5 in
 # $RML2SG (by default, cloned from GitHub into a temporary directory). Java 17 or later: $JAVA.
 set -u
 JAR=${1:?usage: run.sh sparql-generate-2.6.4.jar}
@@ -14,7 +14,7 @@ TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 if [ -z "${RML2SG:-}" ]; then
   RML2SG=$TMP/rml-to-sparql-generate
-  git -c advice.detachedHead=false clone -q --depth 1 --branch v0.5.4 https://github.com/sparql-generate/rml-to-sparql-generate.git "$RML2SG"
+  git -c advice.detachedHead=false clone -q --depth 1 --branch v0.5.5 https://github.com/sparql-generate/rml-to-sparql-generate.git "$RML2SG"
 fi
 status=0
 check() { # name, exit status, output, expected
