@@ -3,14 +3,15 @@ PREFIX iter: <http://w3id.org/sparql-generate/iter/>
 PREFIX ex: <http://example.org/ns#>
 
 GENERATE {
-  <stop/{?sid}> ex:name ?name ;
+  <stop/{?stop_id}> ex:name ?name ;
     ex:zone <zone/{?zone}> ; ex:lat ?lat ;
-    ex:servedBy <line/{?lid}> .
+    ex:servedBy <line/{?line_id}> .
 }
+FROM GENERATE <stop-info>() .
 SOURCE <lines.json> AS ?doc
 ITERATOR iter:JSONPath(?doc, "$.lines[*]",
-    "$.id") AS ?line ?lid
+    "$.id") AS ?line ?line_id
 ITERATOR iter:JSONPath(?line, "$.stops[*]")
-    AS ?sid
-ITERATOR <stop-info>(?sid)
-    AS ?name ?zone ?lat
+    AS ?stop_id
+WHERE { [] ex:id ?stop_id ; ex:name ?name ;
+    ex:zone ?zone ; ex:lat ?lat }

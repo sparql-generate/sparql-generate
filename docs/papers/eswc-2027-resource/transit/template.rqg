@@ -8,6 +8,7 @@ TEMPLATE {
   ; separator = "\n\n"
   ; after = "\n"
 }
+FROM GENERATE <stop-info>() .
 SOURCE <lines.json> AS ?doc
 ITERATOR iter:JSONPath(?doc, "$.lines[*]",
     "$.name") AS ?line ?name

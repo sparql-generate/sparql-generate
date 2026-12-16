@@ -1,0 +1,24 @@
+# The RML-Core equivalent of transit/generate.rqg: the same output.ttl.
+# A template with a multi-valued reference ({$.stops[*]}) gives one subject per stop of a line,
+# so the stops of lines.json need no iterator of their own and no join with stops.csv.
+@base <http://example.org/transit-rml/> .
+@prefix rml: <http://w3id.org/rml/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <http://example.org/ns#> .
+
+<#Stops> a rml:TriplesMap ;
+  rml:logicalSource [ rml:source [ a rml:RelativePathSource ; rml:path "stops.csv" ] ;
+                      rml:referenceFormulation rml:CSV ] ;
+  rml:subjectMap [ rml:template "http://example.org/stop/{id}" ] ;
+  rml:predicateObjectMap [ rml:predicate ex:name ; rml:objectMap [ rml:reference "name" ] ] ;
+  rml:predicateObjectMap [ rml:predicate ex:zone ;
+    rml:objectMap [ rml:template "http://example.org/zone/{zone}" ] ] ;
+  rml:predicateObjectMap [ rml:predicate ex:lat ;
+    rml:objectMap [ rml:reference "lat" ; rml:datatype xsd:decimal ] ] .
+
+<#Lines> a rml:TriplesMap ;
+  rml:logicalSource [ rml:source [ a rml:RelativePathSource ; rml:path "lines.json" ] ;
+                      rml:referenceFormulation rml:JSONPath ; rml:iterator "$.lines[*]" ] ;
+  rml:subjectMap [ rml:template "http://example.org/stop/{$.stops[*]}" ] ;
+  rml:predicateObjectMap [ rml:predicate ex:servedBy ;
+    rml:objectMap [ rml:template "http://example.org/line/{id}" ] ] .

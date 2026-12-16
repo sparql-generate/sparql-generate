@@ -16,9 +16,10 @@ The JAR is an asset of the [release 2.6.4](https://github.com/sparql-generate/sp
 
 | Folder | Query | Constructs | Output |
 |---|---|---|---|
-| `transit/` | `generate.rqg` (Fig. 2, middle left) | `GENERATE` with chained iterators over `lines.json`, and a call of the named `SELECT` query `stop-info.rqg` (Fig. 2, bottom right) as an iterator | `output.ttl` (Fig. 2, middle right; laid out by hand, compared triple by triple) |
-| | `template.rqg` (Fig. 2, bottom left) | `TEMPLATE` calling the named `TEMPLATE` query `stops.rqg`, which calls the `FUNCTION` query `label.rqg` | `output.md` (Fig. 2, bottom left) |
-| | `stop-info.rqg` | a named `SELECT` query, called as an iterator by both queries | |
+| `transit/` | `generate.rqg` (Fig. 2, top left) | `GENERATE` with a `FROM GENERATE` call of the named `GENERATE` query `stop-info.rqg`, which reads `stops.csv` once into a graph, chained iterators over `lines.json`, and a `WHERE` clause that joins them | `output.ttl` (Fig. 2, top right; laid out by hand, compared triple by triple) |
+| | `template.rqg` (Fig. 2, middle left) | `TEMPLATE` with the same `FROM GENERATE` call, calling the named `TEMPLATE` query `stops.rqg`, whose `WHERE` clause reads that graph and which calls the `FUNCTION` query `label.rqg` | `output.md` (Fig. 2, bottom left) |
+| | `stop-info.rqg` | a named `GENERATE` query without parameters, called by `FROM GENERATE` in both queries | |
+| `transit-rml/` | `mapping.ttl` | the RML-Core equivalent of `transit/generate.rqg`: two triples maps, a template with a multi-valued reference (`{$.stops[*]}`) instead of a join; RML has no equivalent of `template.rqg` | `transit/output.ttl` |
 | `rml/` | `mapping.ttl` | an RML-Core mapping with a join, translated into `generated.rqg` | `expected_output.nq` |
 
 In `transit/`, `sparql-generate-conf.json` maps the IRIs of the documents and of the named

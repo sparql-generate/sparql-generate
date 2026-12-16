@@ -29,9 +29,9 @@ st=$?
 mkdir -p "$TMP/ttl/dataset" && cp output.ttl "$TMP/ttl/dataset/default.ttl"
 echo 'GENERATE { ?s ?p ?o } WHERE { ?s ?p ?o }' > "$TMP/ttl/all.rqg"
 (cd "$TMP/ttl" && sg -d . -q all.rqg -fo NQUADS) | LC_ALL=C sort > "$TMP/expected_generate.nq"
-check "transit/generate.rqg (GENERATE, iterators, a call of a named SELECT)" $st "$TMP/generate.nq" "$TMP/expected_generate.nq"
+check "transit/generate.rqg (GENERATE, FROM GENERATE of a named GENERATE, iterators, WHERE)" $st "$TMP/generate.nq" "$TMP/expected_generate.nq"
 sg -d . -q template.rqg > "$TMP/template.md"
-check "transit/template.rqg (TEMPLATE, named TEMPLATE, FUNCTION, named SELECT)" $? "$TMP/template.md" output.md
+check "transit/template.rqg (TEMPLATE, FROM GENERATE, named TEMPLATE, FUNCTION)" $? "$TMP/template.md" output.md
 
 # RML: the mapping translated by rml-to-sparql-generate, then the generated query; the
 # recorded rml/generated.rqg (variable names vary from one translation to the next; the
@@ -44,4 +44,12 @@ sg -d "$TMP/rml/data" -q ../out.rqg -b http://example.com/base/ -fo NQUADS | LC_
 check "rml/mapping.ttl (translated: a join through FROM GENERATE)" $? "$TMP/rml.nq" expected_output.nq
 sg -d data -q ../generated.rqg -b http://example.com/base/ -fo NQUADS | LC_ALL=C sort > "$TMP/rml2.nq"
 check "rml/generated.rqg (the recorded translation)" $? "$TMP/rml2.nq" expected_output.nq
+
+# transit-rml: the RML-Core equivalent of transit/generate.rqg, translated, gives output.ttl.
+cd "$HERE/transit-rml"
+mkdir -p "$TMP/trml/dataset" "$TMP/trml/data" && cp mapping.ttl "$TMP/trml/dataset/default.ttl" && cp lines.json stops.csv "$TMP/trml/data/"
+cp -r "$RML2SG/rml2sparql-generate.rqg" "$RML2SG/templates" "$RML2SG/iterators" "$TMP/trml/"
+(cd "$TMP/trml" && sg -d . -q rml2sparql-generate.rqg -b http://example.com/base/ -o out.rqg)
+sg -d "$TMP/trml/data" -q ../out.rqg -b http://example.com/base/ -fo NQUADS | LC_ALL=C sort > "$TMP/trml.nq"
+check "transit-rml/mapping.ttl (translated: the same output as transit/generate.rqg)" $? "$TMP/trml.nq" "$TMP/expected_generate.nq"
 exit $status
